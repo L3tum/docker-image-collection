@@ -43,11 +43,17 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         python3 python3-pip python3-dev git build-essential curl \
         libprotobuf-dev protobuf-compiler protobuf-compiler-grpc \
+        cmake nasm \
     && rm -rf /var/lib/apt/lists/*
 #
 # python3-dev provides /usr/include/python3.12/Python.h, which torch-sys
 # (tch) needs to compile libtch/torch_python.cpp when building the
 # sglang-radix-tree extension against the system Python.
+#
+# cmake is required by turbojpeg-sys, which builds libjpeg-turbo from
+# source as part of SGLang's Rust extension build (build script fails
+# outright without it). nasm enables libjpeg-turbo's SIMD extensions;
+# without it the build succeeds with a "Performance will suffer" warning.
 
 # Rust toolchain for SGLang's setuptools-rust extension modules
 # (sglang-grpc, sglang-mm, sglang-radix-tree); requires >= 1.85
