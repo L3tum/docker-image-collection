@@ -41,9 +41,13 @@ FROM nvidia/cuda:13.0.3-cudnn-devel-ubuntu24.04
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        python3 python3-pip git build-essential curl \
+        python3 python3-pip python3-dev git build-essential curl \
         libprotobuf-dev protobuf-compiler protobuf-compiler-grpc \
     && rm -rf /var/lib/apt/lists/*
+#
+# python3-dev provides /usr/include/python3.12/Python.h, which torch-sys
+# (tch) needs to compile libtch/torch_python.cpp when building the
+# sglang-radix-tree extension against the system Python.
 
 # Rust toolchain for SGLang's setuptools-rust extension modules
 # (sglang-grpc, sglang-mm, sglang-radix-tree); requires >= 1.85
