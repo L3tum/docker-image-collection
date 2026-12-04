@@ -1,0 +1,49 @@
+name: Build and Push SGLang Qwen4 Image
+
+on:
+  release:
+    types:
+      - published
+
+jobs:
+  should-push:
+    runs-on: ubuntu-latest
+    outputs:
+      should_push: ${{ steps.push_check.outputs.should_push }}
+    steps:
+      - id: push_check
+        run: |
+          if [ "${{ github.event_name }}" = "release" ] && [ "${{ github.event.action }}" = "published" ]; then
+            echo "should_push=true"
+            echo "should_push=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_push=false"
+            echo "should_push=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  # Release-only trigger (like sglang-basinkv.yaml): the base image is a
+  # multi-GB LLM runtime image and the delta is a single pip layer, so
+  # building on every push/PR would burn runner time without any
+  # smoke-test value.
+  # IMAGE_NAME is deliberately NOT set (single-segment image names were
+  # rejected by the registry): the image is pushed under the lowercased
+  # repo name and disambiguated by the "sglang-" tag prefix, e.g.
+  # <registry>/l3tum/docker-image-collection:sglang-qwen4.
+  # PUSH_LATEST=false keeps :latest free for the other images in this repo.
+  # SGLANG_VERSION is passed as a docker build arg: the lmsysorg/sglang
+  # base image tag to mirror — lmsysorg's official "qwen4" build of SGLang
+  # (Qwen4 day-0 support commit).
+  publish:
+    needs: [should-push]
+    uses: l3tum/reusable-workflows/.github/workflows/publish-forgejo.yml@8b730606a67c0392e8952fa9122e82cc4f90c724 # main
+    with:
+      PUSH_LATEST: false
+      RELEASE_TAG: "sglang-qwen4"
+      SUBDIRECTORY: "sglang-qwen4"
+      PUSH: ${{ needs.should-push.outputs.should_push }}
+      BUILD_ARGS_JSON: |
+        {
+          "SGLANG_VERSION": "qwen4"
+        }
+    secrets:
+      PACKAGE_TOKEN: ${{ secrets.PACKAGE_TOKEN }}

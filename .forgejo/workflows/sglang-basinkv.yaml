@@ -1,0 +1,50 @@
+name: Build and Push SGLang BasinKV Image
+
+on:
+  release:
+    types:
+      - published
+
+jobs:
+  should-push:
+    runs-on: ubuntu-latest
+    outputs:
+      should_push: ${{ steps.push_check.outputs.should_push }}
+    steps:
+      - id: push_check
+        run: |
+          if [ "${{ github.event_name }}" = "release" ] && [ "${{ github.event.action }}" = "published" ]; then
+            echo "should_push=true"
+            echo "should_push=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_push=false"
+            echo "should_push=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  # Release-only trigger (unlike docker.yaml): the build installs SGLang
+  # and BasinKV from source on top of a multi-GB CUDA base image (multi-GB
+  # dependency download + source install), so building on every push/PR
+  # would burn runner time without any smoke-test value.
+  # IMAGE_NAME is deliberately NOT set (single-segment image names were
+  # rejected by the registry): the image is pushed under the lowercased
+  # repo name and disambiguated by the "sglang-" tag prefix, e.g.
+  # <registry>/l3tum/docker-image-collection:sglang-basinkv.
+  # PUSH_LATEST=false keeps :latest free for the other images in this repo.
+  # SGLANG_VERSION is passed as a docker build arg: the SGLang commit the
+  # image is built from (head of PR sgl-project/sglang#55182, "Qwen4
+  # day-0 support" — the commit BasinKV's SGLang wiring is validated
+  # against).
+  publish:
+    needs: [should-push]
+    uses: l3tum/reusable-workflows/.github/workflows/publish-forgejo.yml@8b730606a67c0392e8952fa9122e82cc4f90c724 # main
+    with:
+      PUSH_LATEST: false
+      RELEASE_TAG: "sglang-basinkv"
+      SUBDIRECTORY: "sglang-basinkv"
+      PUSH: ${{ needs.should-push.outputs.should_push }}
+      BUILD_ARGS_JSON: |
+        {
+          "SGLANG_VERSION": "b69214f35e86050e9e7663fefb0836c2b630b323"
+        }
+    secrets:
+      PACKAGE_TOKEN: ${{ secrets.PACKAGE_TOKEN }}
