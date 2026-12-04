@@ -12,7 +12,7 @@
 # default is digest-pinned so a local `docker build` without args stays
 # reproducible.
 
-ARG SGLANG_VERSION=v0.5.23-runtime@sha256:3ce6da3e5ea0fee2dac6a23b528cb294fedd31ca74a55a4511f709c5e01e8652
+ARG SGLANG_VERSION=v1.0.0-runtime@sha256:3770a68e212566200004d4f526fc1d518762a59f281e83817b8e1220a61ebec0
 FROM lmsysorg/sglang:${SGLANG_VERSION}
 
 # Extra dependency for the custom image
