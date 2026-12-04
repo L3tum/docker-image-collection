@@ -16,7 +16,7 @@
 # content, and sglang/ is the plain stock-release image (pre-Qwen4
 # build, no BasinKV).
 
-ARG SGLANG_VERSION=qwen4
+ARG SGLANG_VERSION=qwen4@sha256:a574b8c4d271459718a64f9dacd5ba373fcd4e75ee99770abeab4203557eccbd
 FROM lmsysorg/sglang:${SGLANG_VERSION}
 
 # Extra dependency for the custom image
