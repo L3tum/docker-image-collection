@@ -35,7 +35,7 @@
 # torch comes from the pyproject's [build-system] requires into pip's
 # build env). Same install as SGLang's official Dockerfile.
 ARG SGLANG_VERSION=b69214f35e86050e9e7663fefb0836c2b630b323
-ARG BASINKV_SHA=267036b8d1c9a1f5ba5521027b339f34114b0c03
+ARG BASINKV_SHA=969cc6be3157846f7784e06975ce58b487b8e935
 
 FROM nvidia/cuda:13.0.3-cudnn-devel-ubuntu24.04
 
