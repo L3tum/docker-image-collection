@@ -20,7 +20,7 @@
 #   --disable-radix-cache --page-size 16
 
 ARG SGLANG_VERSION=qwen4
-ARG BASINKV_SHA=267036b8d1c9a1f5ba5521027b339f34114b0c03
+ARG BASINKV_SHA=969cc6be3157846f7784e06975ce58b487b8e935
 FROM lmsysorg/sglang:${SGLANG_VERSION}
 
 # Extra dependency for the custom image
