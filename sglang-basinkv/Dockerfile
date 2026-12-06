@@ -37,7 +37,7 @@
 ARG SGLANG_VERSION=b69214f35e86050e9e7663fefb0836c2b630b323
 ARG BASINKV_SHA=969cc6be3157846f7784e06975ce58b487b8e935
 
-FROM nvidia/cuda:13.0.3-cudnn-devel-ubuntu24.04
+FROM nvidia/cuda:13.0.3-cudnn-devel-ubuntu24.04@sha256:0230b7f243483cb15969fa3cc724a9459599604427052fc2a0d4291c7c0647dd
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \

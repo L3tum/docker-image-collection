@@ -19,7 +19,7 @@
 #   --enable-oasiskv --attention-backend oasiskv \
 #   --disable-radix-cache --page-size 16
 
-ARG SGLANG_VERSION=qwen4
+ARG SGLANG_VERSION=qwen4@sha256:a574b8c4d271459718a64f9dacd5ba373fcd4e75ee99770abeab4203557eccbd
 ARG BASINKV_SHA=969cc6be3157846f7784e06975ce58b487b8e935
 FROM lmsysorg/sglang:${SGLANG_VERSION}
 
