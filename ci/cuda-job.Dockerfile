@@ -41,7 +41,7 @@
 #  This works because container.force_pull defaults to false, so dind reuses
 #  the preloaded image. A registry is nicer for rebuilds.)
 
-FROM docker.gitea.com/runner-images:ubuntu-latest@sha256:433d703e6214e93234583ecc9cbec0b30fb5691259b0581597aaede21b031f8b
+FROM docker.gitea.com/runner-images:ubuntu-latest@sha256:87bc20d747c76f1415d20a71ad4708f174c52ba59d158393b9dd237fe13b7182
 
 ENV DEBIAN_FRONTEND=noninteractive
 
