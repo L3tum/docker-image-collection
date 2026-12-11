@@ -26,7 +26,7 @@
 # Upgrade path: when upstream bumps :2, re-run the same build command.
 # =============================================================================
 
-FROM ghcr.mortimer.website/moghtech/komodo-core:2.3.4@sha256:91b2afd7b3bb2abea0ebd3046d65ec457eb1f3d505868d1d60cb0f8562490ef9
+FROM ghcr.mortimer.website/moghtech/komodo-core:2.4.0@sha256:696ccc8a657c7ebb1020ef3adfd4c02e360f11bd9f58867b01adc36c6bd871aa
 
 # Inherited from the base image; set explicitly so the cache lands in the
 # right place even if a future official image drops this ENV.
